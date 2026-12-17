@@ -8,103 +8,61 @@
 
 <style>
 * {
-    margin: 0;
-    padding: 0;
     box-sizing: border-box;
 }
 
 body {
-    min-height: 100vh;
-    background: linear-gradient(135deg, #ffb6c9, #f8d5e5, #ffdce8);
-    font-family: 'Segoe UI', sans-serif;
+    margin: 0;
+    height: 100vh;
     display: flex;
-    align-items: center;
     justify-content: center;
+    align-items: center;
     overflow: hidden;
-    color: #77354e;
-}
-
-.heart {
-    position: fixed;
-    bottom: -30px;
-    font-size: 22px;
-    animation: subir 7s linear infinite;
-    opacity: 0.6;
-    pointer-events: none;
-}
-
-@keyframes subir {
-    to {
-        transform: translateY(-110vh) rotate(360deg);
-        opacity: 0;
-    }
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #ffb6c9, #ffddeb);
+    color: #a33c65;
 }
 
 .card {
-    background: rgba(255,255,255,0.88);
-    width: 90%;
-    max-width: 420px;
-    padding: 35px 25px;
+    background: white;
+    width: 88%;
+    max-width: 380px;
+    padding: 35px 22px;
     border-radius: 25px;
     text-align: center;
-    box-shadow: 0 10px 40px #a94c7050;
-    animation: aparecer 1.2s ease;
+    box-shadow: 0 8px 30px #0002;
+    animation: aparecer 1s ease;
     z-index: 2;
 }
 
 @keyframes aparecer {
-    from {
-        opacity: 0;
-        transform: translateY(40px) scale(.9);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-    }
-}
-
-.emoji {
-    font-size: 55px;
-    margin-bottom: 15px;
+    from { opacity: 0; transform: scale(.7); }
+    to { opacity: 1; transform: scale(1); }
 }
 
 h1 {
+    color: #e75480;
     font-size: 27px;
-    margin-bottom: 18px;
-    color: #d64d79;
 }
 
-.texto {
-    font-size: 16px;
-    line-height: 1.8;
-    margin-bottom: 25px;
+p {
+    font-size: 19px;
+    line-height: 1.6;
 }
 
 .pergunta {
-    font-size: 20px;
+    font-size: 21px;
     font-weight: bold;
-    margin: 20px 0;
-}
-
-.botoes {
-    display: flex;
-    justify-content: center;
-    gap: 15px;
-    margin-top: 25px;
+    margin: 25px 0;
 }
 
 button {
     border: none;
-    padding: 13px 30px;
+    padding: 14px 30px;
     border-radius: 30px;
-    font-size: 17px;
-    font-weight: bold;
+    font-size: 18px;
     cursor: pointer;
-    transition: .3s;
-}
-
-button:hover {
-    transform: scale(1.1);
+    margin: 7px;
 }
 
 .sim {
@@ -117,42 +75,42 @@ button:hover {
     color: #555;
 }
 
+button:disabled {
+    opacity: .7;
+}
+
 #resultado {
     display: none;
     margin-top: 25px;
-    font-size: 18px;
-    line-height: 1.7;
     animation: aparecer 1s ease;
 }
 
-#efeito {
+.coracao {
     position: fixed;
-    inset: 0;
+    bottom: -30px;
+    animation: subir 6s linear forwards;
     pointer-events: none;
-    z-index: 5;
 }
 
-.explosao {
-    position: absolute;
-    font-size: 30px;
-    animation: explodir 3s ease-out forwards;
-}
-
-@keyframes explodir {
-    0% {
-        transform: translate(0, 0) scale(.3);
-        opacity: 1;
-    }
-    100% {
-        transform: translate(var(--x), var(--y)) rotate(360deg) scale(1.5);
+@keyframes subir {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
         opacity: 0;
     }
 }
 
-.assinatura {
-    margin-top: 25px;
-    font-size: 13px;
-    opacity: .7;
+.explosao {
+    position: fixed;
+    font-size: 30px;
+    pointer-events: none;
+    animation: explodir 2.5s forwards;
+}
+
+@keyframes explodir {
+    to {
+        transform: translate(var(--x), var(--y)) scale(1.8) rotate(360deg);
+        opacity: 0;
+    }
 }
 </style>
 </head>
@@ -161,37 +119,20 @@ button:hover {
 
 <div class="card">
 
-    <div class="emoji">💌</div>
+    <div style="font-size:55px">💌</div>
 
-    <h1>Tenho algo pra te contar...</h1>
+    <h1>Tenho uma pergunta...</h1>
 
-    <div class="texto">
-        Não sei exatamente como começar, mas queria
-        que você soubesse de uma coisa...
-
-        <br><br>
-
-        Você é uma pessoa muito especial pra mim.
-        Gosto de conversar com você, do seu jeito
-        e de cada momento que compartilhamos.
-
-        <br><br>
-
-        Não quero apressar nada e muito menos
-        mudar o que temos. Só queria ser sincero
-        sobre o que sinto.
-
-        <br><br>
-
-        E talvez exista a possibilidade de esse
-        sentimento ser correspondido... ❤️
-    </div>
+    <p>
+        Eu gosto muito de você
+        e gosto muito de ficar com você. ❤️
+    </p>
 
     <div class="pergunta">
-        Você gosta de mim também? 🥺
+        Você gosta de mim também?
     </div>
 
-    <div class="botoes" id="botoes">
+    <div id="botoes">
         <button class="sim" onclick="responder('sim')">
             SIM ❤️
         </button>
@@ -203,126 +144,79 @@ button:hover {
 
     <div id="resultado"></div>
 
-    <div class="assinatura">
-        Feito com carinho ❤️
-    </div>
-
 </div>
-
-<div id="efeito"></div>
 
 <script>
 
-// Corações flutuando no fundo
-function criarCoracao() {
-    const coracao = document.createElement("div");
-    coracao.className = "heart";
-    coracao.innerHTML = ["❤️","💕","💗","💖"][Math.floor(Math.random()*4)];
-
-    coracao.style.left = Math.random() * 100 + "vw";
-    coracao.style.animationDuration = (4 + Math.random()*5) + "s";
-
-    document.body.appendChild(coracao);
-
-    setTimeout(() => coracao.remove(), 9000);
+function coracao() {
+    const c = document.createElement("div");
+    c.className = "coracao";
+    c.innerHTML = "❤️";
+    c.style.left = Math.random() * 100 + "vw";
+    c.style.fontSize = (15 + Math.random()*25) + "px";
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 6000);
 }
 
-setInterval(criarCoracao, 500);
+setInterval(coracao, 450);
 
-// Resposta única
 function responder(resposta) {
 
-    if (localStorage.getItem("respondeu")) {
-        return;
-    }
+    if (localStorage.getItem("respondeu")) return;
 
     localStorage.setItem("respondeu", resposta);
 
-    document.getElementById("botoes").style.display = "none";
-
-    const resultado = document.getElementById("resultado");
-    resultado.style.display = "block";
+    mostrarResposta(resposta);
 
     if (resposta === "sim") {
-
-        resultado.innerHTML = `
-            <div style="font-size:45px">🥹❤️</div>
-            <h2>Você acabou de melhorar meu dia!</h2>
-            <p>Fico muito feliz em saber disso.
-            Quem sabe o que o futuro reserva pra gente? 💗</p>
-        `;
-
         for (let i = 0; i < 100; i++) {
-            setTimeout(criarExplosao, i * 25);
+            setTimeout(explodir, i * 20);
         }
+    }
+}
 
+function explodir() {
+    const h = document.createElement("div");
+    h.className = "explosao";
+    h.innerHTML = ["❤️","💖","💕","💗"][Math.floor(Math.random()*4)];
+
+    h.style.left = "50%";
+    h.style.top = "50%";
+    h.style.setProperty("--x", (Math.random()-0.5)*900+"px");
+    h.style.setProperty("--y", (Math.random()-0.5)*900+"px");
+
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 2500);
+}
+
+function mostrarResposta(resposta) {
+
+    document.getElementById("botoes").style.display = "none";
+
+    const r = document.getElementById("resultado");
+    r.style.display = "block";
+
+    if (resposta === "sim") {
+        r.innerHTML = `
+            <div style="font-size:50px">🥹❤️</div>
+            <h2>Você deixou meu dia mais feliz!</h2>
+        `;
     } else {
-
-        resultado.innerHTML = `
-            <div style="font-size:45px">🌷</div>
-            <h2>Está tudo bem!</h2>
-            <p>Obrigado por ser sincera comigo.
-            Não quero que isso mude nossa amizade.
-            Você continua sendo uma pessoa especial! ❤️</p>
+        r.innerHTML = `
+            <div style="font-size:50px">🌷</div>
+            <h2>Está tudo bem! ❤️</h2>
+            <p>Obrigado por ser sincera comigo.</p>
         `;
     }
 }
 
-// Animação de vários corações
-function criarExplosao() {
-
-    const coracao = document.createElement("div");
-    coracao.className = "explosao";
-    coracao.innerHTML = ["❤️","💖","💕","💗","💘"][
-        Math.floor(Math.random()*5)
-    ];
-
-    coracao.style.left = "50%";
-    coracao.style.top = "50%";
-
-    coracao.style.setProperty("--x",
-        (Math.random() - 0.5) * 1000 + "px");
-
-    coracao.style.setProperty("--y",
-        (Math.random() - 0.5) * 1000 + "px");
-
-    document.getElementById("efeito").appendChild(coracao);
-
-    setTimeout(() => coracao.remove(), 3000);
-}
-
-// Impede nova resposta depois de atualizar a página
 window.onload = function() {
-
     const resposta = localStorage.getItem("respondeu");
-
-    if (resposta) {
-        responderJaFeita(resposta);
-    }
+    if (resposta) mostrarResposta(resposta);
 };
 
-function responderJaFeita(resposta) {
-
-    document.getElementById("botoes").style.display = "none";
-
-    const resultado = document.getElementById("resultado");
-    resultado.style.display = "block";
-
-    if (resposta === "sim") {
-        resultado.innerHTML = `
-            <div style="font-size:45px">❤️</div>
-            <h2>Você respondeu SIM!</h2>
-            <p>Essa resposta continua guardada com carinho. 💗</p>
-        `;
-    } else {
-        resultado.innerHTML = `
-            <div style="font-size:45px">🌷</div>
-            <h2>Você respondeu NÃO.</h2>
-            <p>Obrigado pela sinceridade. Nossa amizade merece respeito! ❤️</p>
-        `;
-    }
-}
 </script>
 
 </body>
 </html>
+
